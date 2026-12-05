@@ -1,0 +1,21 @@
+{
+  "id": "m15-catch",
+  "name": "M15 Catch",
+  "short_name": "M15 Catch",
+  "description": "Live M15 southbound arrivals at 2 Av / E 3 St, with a leave-the-house countdown.",
+  "lang": "en-US",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "natural",
+  "theme_color": "#101418",
+  "background_color": "#101418",
+  "icons": [
+    { "src": "/icons/icon-56.png", "type": "image/png", "sizes": "56x56" },
+    { "src": "/icons/icon-112.png", "type": "image/png", "sizes": "112x112" }
+  ],
+  "b2g_features": {
+    "version": "1.0.0",
+    "subtitle": "Catch the M15",
+    "developer": { "name": "Family" }
+  }
+}

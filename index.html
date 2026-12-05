@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101418">
+  <title>M15 Catch</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-56.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="main" class="screen phase-none">
+    <header>
+      <span id="route">M15 South</span>
+      <span id="stop"></span>
+      <span id="clock"></span>
+    </header>
+
+    <section id="hero">
+      <div id="action">Loading</div>
+      <div id="count">&nbsp;</div>
+      <div id="detail1">&nbsp;</div>
+      <div id="detail2">&nbsp;</div>
+    </section>
+
+    <ul id="list"></ul>
+
+    <div id="status">&nbsp;</div>
+
+    <footer>
+      <button id="sk-left" type="button">Setup</button>
+      <button id="sk-center" type="button">Alerts</button>
+      <button id="sk-right" type="button">Refresh</button>
+    </footer>
+  </div>
+
+  <div id="settings" class="screen" hidden>
+    <header><span>Setup</span></header>
+    <ul id="fields"></ul>
+    <p id="hint">Up/Down choose. Left/Right change.</p>
+    <footer>
+      <button id="set-done" type="button">Done</button>
+    </footer>
+  </div>
+
+  <div id="alert" hidden>
+    <div id="alert-title"></div>
+    <div id="alert-sub"></div>
+    <div id="alert-hint">Press any key</div>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

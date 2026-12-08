@@ -38,7 +38,7 @@
 
   // Accepts both the keyless bustime.mta.info/api/stop-for-id payload, which
   // wraps SIRI in {siri: ...}, and the keyed SIRI StopMonitoring payload.
-  function parseArrivals(payload, line, direction) {
+  function parseArrivals(payload, line, direction, destination) {
     var siri = payload && (payload.siri || payload);
     var delivery = siri && siri.Siri && siri.Siri.ServiceDelivery;
     if (!delivery) throw new Error('Unexpected response');
@@ -48,12 +48,15 @@
     var sm = first(delivery.StopMonitoringDelivery) || {};
     var visits = sm.MonitoredStopVisit || [];
     var buses = [];
+    var wanted = destination ? String(destination).toUpperCase() : '';
 
     for (var i = 0; i < visits.length; i++) {
       var j = visits[i].MonitoredVehicleJourney;
       if (!j || !j.MonitoredCall) continue;
       if (line && j.LineRef !== line) continue;
       if (direction && String(j.DirectionRef) !== String(direction)) continue;
+      var headsign = first(j.DestinationName) || '';
+      if (wanted && headsign.toUpperCase().indexOf(wanted) < 0) continue;
 
       var call = j.MonitoredCall;
       var aimed = toMs(call.AimedArrivalTime) || toMs(call.AimedDepartureTime);
@@ -72,7 +75,7 @@
       buses.push({
         id: trip || j.VehicleRef || String(eta),
         line: first(j.PublishedLineName) || '',
-        destination: first(j.DestinationName) || '',
+        destination: headsign,
         aimed: aimed,
         expected: expected,
         eta: eta,

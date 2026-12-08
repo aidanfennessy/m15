@@ -82,7 +82,7 @@
   }
 
   function accept(payload) {
-    var parsed = C.parseArrivals(payload, CFG.line, CFG.direction);
+    var parsed = C.parseArrivals(payload, CFG.line, CFG.direction, CFG.destination);
     buses = parsed.buses;
     lastOk = Date.now();
     lastError = '';
